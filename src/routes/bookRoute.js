@@ -5,6 +5,7 @@ const router = express.Router();
 
 router.post('/book', BookController.createBook);
 router.delete('/book/:id', BookController.deleteBookID)
+router.get('/books', BookController.getAllBooks)
 
 
 module.exports = router

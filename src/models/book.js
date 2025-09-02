@@ -12,7 +12,7 @@ const schema = new  mongoose.Schema({
     },
     category:{
         type:mongoose.Types.ObjectId,
-        ref:'category',
+        ref:'Category',
     },
     publishedDate:{
         type:Date

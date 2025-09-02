@@ -1,5 +1,5 @@
 const BookModel = require('../models/book');
-
+const category =  require('../models/category');
 
 const createBook = async (req , res)=>{
     try{
@@ -57,7 +57,17 @@ const deleteBookID = async (req, res)=>{
     }
 }
 
+    const getAllBooks = async (req, res)=>{
+        const books = await BookModel.find({}).sort({publishedDate:-1}).populate('category' ,'name -_id');
+        return res.status(200).json({
+            message:"get all book successfully",
+            status:200,
+            data: books
+        })
+}
+
 module.exports = {
     createBook,
-    deleteBookID
+    deleteBookID,
+    getAllBooks
 }
