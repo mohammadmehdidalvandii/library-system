@@ -6,7 +6,6 @@ const createBook = async (req , res)=>{
         const {title,author,category,publishedDate} = req.body;
 
         const existBook = await BookModel.findOne({title:title});
-        console.log("exist book" , existBook)
         if(existBook) return res.status(400).json({message:"Book already "})
 
         if(!title || !author || !category){
@@ -38,6 +37,27 @@ const createBook = async (req , res)=>{
     }
 }
 
+const deleteBookID = async (req, res)=>{
+    try{
+        const {id} = req.params;
+        if(!id) return res.status(400).json({message:"ID is required"});
+
+        const deleteBook = await BookModel.findOneAndDelete({_id:id});
+        return res.status(200).json({
+            message:`Deleted Book id => ${id}`,
+            status:200,
+            data:{deleteBook}
+        })
+
+    } catch(err){
+        return res.status(500).json({
+            message:"Deleted book by ID error =>",
+            err:err.message,
+        })
+    }
+}
+
 module.exports = {
     createBook,
+    deleteBookID
 }
