@@ -5,8 +5,9 @@ const createBook = async (req , res)=>{
     try{
         const {title,author,category,publishedDate} = req.body;
 
-        // const existBook = BookModel.findOne({title});
-        // if(existBook) return res.status(400).json({message:"Book already "})
+        const existBook = await BookModel.findOne({title:title});
+        console.log("exist book" , existBook)
+        if(existBook) return res.status(400).json({message:"Book already "})
 
         if(!title || !author || !category){
             return res.status(400).json({
