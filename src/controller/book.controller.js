@@ -76,9 +76,30 @@ const deleteBookID = async (req, res)=>{
             data: book
         })
     }
+
+    const updataBookID = async (req, res)=>{
+        const {id} = req.params;
+        if(!id) return res.status(400).json({message:"id is required"});
+        const {title , author } = req.body;
+        
+
+
+        const updataBook = await BookModel.findOneAndUpdate(
+            {_id:id},
+            {title},
+            {new:true}
+        )
+        return res.status(200).json({
+            message:"updated book",
+            status:200,
+            data:updataBook
+        })
+
+    }
 module.exports = {
     createBook,
     deleteBookID,
     getAllBooks,
     getBookID,
+    updataBookID
 }
