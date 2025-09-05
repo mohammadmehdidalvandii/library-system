@@ -66,8 +66,19 @@ const deleteBookID = async (req, res)=>{
         })
 }
 
+    const getBookID = async (req, res)=>{
+        const {id} = req.params;
+        if(!id) return res.status(400).json({message:"id is required"})
+        const book = await BookModel.findOne({_id:id}).populate('category', 'name -_id')
+        return res.status(200).json({
+            message:"Get book id ",
+            status:200,
+            data: book
+        })
+    }
 module.exports = {
     createBook,
     deleteBookID,
-    getAllBooks
+    getAllBooks,
+    getBookID,
 }
